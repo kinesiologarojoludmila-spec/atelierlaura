@@ -56,6 +56,25 @@ function attachImageFallback(container) {
   });
 }
 
+function normalizarImagenProducto(valor, fallback = '') {
+  if (!valor || typeof valor !== 'string') return fallback;
+
+  let ruta = valor.trim();
+  if (!ruta) return fallback;
+
+  if (ruta.startsWith('http://') || ruta.startsWith('https://')) {
+    try {
+      ruta = new URL(ruta).pathname;
+    } catch {
+      ruta = ruta.replace(/^https?:\/\/[^/]+/i, '');
+    }
+  }
+
+  // Quita barras iniciales duplicadas, asegura raíz / y normaliza .PNG -> .png
+  ruta = '/' + ruta.replace(/^\/+/, '').replace(/\.png$/i, '.png');
+  return ruta;
+}
+
 const isApprovedProfessional = () =>
   ['distribuidora', 'administrador'].includes(state.profile?.rol) ||
   (state.profile?.rol === 'profesional' && state.profile?.estado_prof === 'aprobado');
@@ -286,9 +305,8 @@ function renderProductsGrid(products) {
   const distMode = isDistributorAdmin();
 
   container.innerHTML = products.map(p => {
-    const fallback = getFallbackProductImage(p.nombre, p.categoria_nombre);
-    const imgSrc = p.imagen_principal || fallback;
-    const stockBadge = getAvailabilityBadge(p);
+const fallback = getFallbackProductImage(p.nombre, p.categoria_nombre);
+const imgSrc = normalizarImagenProducto(p.imagen_principal, fallback);    const stockBadge = getAvailabilityBadge(p);
     const canBuy = canBuyProduct(p);
     const activePrice = getActivePrice(p, profMode);
     const priceLabel = profMode ? 'Tarifa Profesional' : 'Precio Público';
@@ -359,7 +377,7 @@ window.openProductDetail = function (productId) {
 
   const imgEl = document.getElementById('detailImg');
   imgEl.dataset.fallbackApplied = '';
-  imgEl.src = p.imagen_principal || fallback;
+  imgEl.src = normalizarImagenProducto(p.imagen_principal, fallback);
   imgEl.onerror = () => {
     if (imgEl.dataset.fallbackApplied) return;
     imgEl.dataset.fallbackApplied = 'true';
@@ -480,10 +498,11 @@ window.updateCartUI = function () {
     totalUnits += item.qty;
     subtotal += unitPrice * item.qty;
     const fallback = getFallbackProductImage(prod.nombre, prod.categoria_nombre);
+    const imgSrc = normalizarImagenProducto(prod.imagen_principal, fallback);
 
     htmlRows.push(`
       <div class="cart-item">
-        <img src="${escapeAttr(prod.imagen_principal || fallback)}" alt="${escapeAttr(prod.nombre)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';">
+        <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(prod.nombre)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';">
         <div class="cart-item-info">
           <div class="cart-item-title">${escapeAttr(prod.nombre)}</div>
           <div class="cart-item-meta">Cód. ${escapeAttr(prod.codigo_sku)} • ${formatARS(unitPrice)} c/u</div>
@@ -1017,7 +1036,7 @@ function showQuizResults() {
   const grid = document.getElementById('quizRecommendedGrid');
   grid.innerHTML = picked.map(p => {
     const fallback = getFallbackProductImage(p.nombre, p.categoria_nombre);
-    const imgSrc = p.imagen_principal || fallback;
+    const imgSrc = normalizarImagenProducto(p.imagen_principal, fallback);
     return `
       <div class="product-card" style="padding:12px;">
         <div class="product-img" style="height:140px; margin-bottom:8px;" onclick="openProductDetail('${escapeAttr(p.id)}'); closeQuizModal();">
