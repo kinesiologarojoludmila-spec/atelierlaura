@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Laura - Distribuidora Oficial ZINÉ Laboratorios | Tienda & Portal Profesional</title>
+  <meta name="description" content="Distribuidora oficial de ZINÉ Laboratorios en Olavarría y todo el país. Tienda online, portal exclusivo para profesionales matriculados y asesoramiento cosmetológico.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Cliente oficial Supabase JS v2 (solo usa ANON KEY pública) -->
+  <script type="module" src="js/app.js"></script>
+  <link rel="icon" href="data:,">
+</head>
+<body class="mode-public">
+
+  <!-- BARRA SUPERIOR INSTITUCIONAL -->
+  <aside class="top-bar" aria-label="Información institucional">
+    <div><i class="fa-solid fa-certificate" aria-hidden="true"></i> Distribuidora Oficial <span>ZINÉ Laboratorios</span></div>
+    <div class="top-bar-right">
+      <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Olavarría &amp; Zona | Envío gratis &gt;$50.000 (Olavarría) / &gt;$300.000 (País)</span>
+      <button type="button" id="btnOpenAdminPanel" class="top-admin-link" style="display:none;" onclick="scrollToAdminPanel()">
+        <i class="fa-solid fa-gauge-high"></i> Panel Distribuidora
+      </button>
+    </div>
+  </aside>
+
+  <!-- CABECERA Y NAVEGACIÓN -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#" class="brand-logo" aria-label="Atelier Laura - Inicio" onclick="resetAllFilters(); return false;">
+        <div class="logo-monogram">LA</div>
+        <div class="logo-text">
+          <h1>Atelier Laura</h1>
+          <span>Distribuidora Zine</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Menú principal">
+        <ul class="nav-links">
+          <!-- SECCIÓN 1: LÍNEAS ZINE -->
+          <li class="nav-item dropdown">
+            <a href="#lineas" class="nav-link">
+              Líneas Zine <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
+            <div class="dropdown-menu megamenu">
+              <div class="megamenu-grid">
+                <div class="menu-col">
+                  <h4><i class="fa-solid fa-sparkles"></i> Cuidado &amp; Necesidades</h4>
+                  <ul>
+                    <li><a href="#" data-category="HIGIENE">Higiene</a></li>
+                    <li><a href="#" data-category="DESCONGESTIVOS">Descongestivos</a></li>
+                    <li><a href="#" data-category="ABRASIVOS">Abrasivos</a></li>
+                    <li><a href="#" data-category="HIDRATANTES">Hidratantes</a></li>
+                    <li><a href="#" data-category="DESPIGMENTANTES">Despigmentantes</a></li>
+                    <li><a href="#" data-category="RENOVADORES CELULARES EN CREMA">Renovadores Celulares en Crema</a></li>
+                    <li><a href="#" data-category="CELULAS MADRE">Células Madre</a></li>
+                    <li><a href="#" data-category="TENSORES">Tensores</a></li>
+                    <li><a href="#" data-category="AREAS ESPECIALES">Áreas Especiales (Ojos &amp; Labios)</a></li>
+                    <li><a href="#" data-category="ACTIVOS EN SOLUCION">Activos en Solución</a></li>
+                  </ul>
+                </div>
+                <div class="menu-col">
+                  <h4><i class="fa-solid fa-bottle-droplet"></i> Fórmulas &amp; Máscaras</h4>
+                  <ul>
+                    <li><a href="#" data-category="VITAMINA C">Vitamina C</a></li>
+                    <li><a href="#" data-category="HIALURONICO">Hialurónico</a></li>
+                    <li><a href="#" data-category="ANTIOXIDANTES">Antioxidantes</a></li>
+                    <li><a href="#" data-category="BTX EFECTO BOTOX">BTX Efecto Tipo Botox®</a></li>
+                    <li><a href="#" data-category="ANTI AGE">Anti Age</a></li>
+                    <li><a href="#" data-category="ACNE Y PIELES SENSIBLES">Acné y Pieles Sensibles</a></li>
+                    <li><a href="#" data-category="MASCARAS CREMOSAS">Máscaras Cremosas</a></li>
+                    <li><a href="#" data-category="MASCARAS DE ARCILLA">Máscaras de Arcilla</a></li>
+                    <li><a href="#" data-category="SPLASH FACIAL">Splash Facial</a></li>
+                  </ul>
+                </div>
+                <div class="menu-col">
+                  <h4><i class="fa-solid fa-flask"></i> Específicos &amp; Líneas Activas</h4>
+                  <ul>
+                    <li><a href="#" data-category="PIELES CON AFECCIONES SISTEMICAS">Pieles con Afecciones Sistémicas</a></li>
+                    <li><a href="#" data-category="ACIDOS RENOVADORES CELULARES">Ácidos Renovadores Celulares</a></li>
+                    <li><a href="#" data-category="PROTECCION SOLAR">Protección Solar</a></li>
+                    <li><a href="#" data-category="LINEA AZELAIC">Línea Azelaic</a></li>
+                    <li><a href="#" data-category="LINEA CENTELLA">Línea Centella</a></li>
+                    <li><a href="#" data-category="LINEA RETINAL">Línea Retinal</a></li>
+                    <li><a href="#" data-category="LINEA GHK-CU">Línea GHK-Cu (Péptidos de Cobre)</a></li>
+                    <li><a href="#" data-category="CODIGO 2">Línea Código 2 (Viales)</a></li>
+                    <li><a href="#" data-category="CODIGO 3">Línea Código 3 (Viales)</a></li>
+                    <li><a href="#" data-category="PRODUCTOS CORPORALES">Productos Corporales</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- SECCIÓN 2: POR BIOTIPO -->
+          <li class="nav-item dropdown">
+            <a href="#biotipo" class="nav-link">
+              Por Biotipo <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
+            <ul class="dropdown-menu simple-menu">
+              <li><a href="#" data-biotipo="seco"><i class="fa-solid fa-droplet-slash"></i> Piel Seca / Alípica</a></li>
+              <li><a href="#" data-biotipo="graso"><i class="fa-solid fa-pump-soap"></i> Piel Grasa / Acneica</a></li>
+              <li><a href="#" data-biotipo="mixto"><i class="fa-solid fa-circle-half-stroke"></i> Piel Mixta</a></li>
+              <li><a href="#" data-biotipo="sensible"><i class="fa-solid fa-heart-pulse"></i> Piel Sensible / Rosácea</a></li>
+              <li><a href="#" data-biotipo="madura"><i class="fa-solid fa-feather"></i> Piel Madura / Involutiva</a></li>
+            </ul>
+          </li>
+
+          <!-- SECCIÓN 3: INGREDIENTES -->
+          <li class="nav-item dropdown">
+            <a href="#ingredientes" class="nav-link">
+              Ingredientes <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
+            <ul class="dropdown-menu simple-menu">
+              <li><a href="#" data-ingredient="Hialurónico"><i class="fa-solid fa-vial"></i> Ácido Hialurónico</a></li>
+              <li><a href="#" data-ingredient="Vitamina C"><i class="fa-solid fa-sun"></i> Vitamina C</a></li>
+              <li><a href="#" data-ingredient="Retin"><i class="fa-solid fa-dna"></i> Retinol / Retinal / Vit. A</a></li>
+              <li><a href="#" data-ingredient="Salicílico"><i class="fa-solid fa-filter"></i> Ácido Salicílico / Glicólico</a></li>
+              <li><a href="#" data-ingredient="Azelaico"><i class="fa-solid fa-shield-halved"></i> Ácido Azelaico</a></li>
+              <li><a href="#" data-ingredient="Centella"><i class="fa-solid fa-seedling"></i> Centella Asiática</a></li>
+              <li><a href="#" data-ingredient="GHK"><i class="fa-solid fa-atom"></i> Péptidos / GHK-Cu / DMAE</a></li>
+              <li><a href="#" data-ingredient="Niacinamida"><i class="fa-solid fa-sparkles"></i> Niacinamida / Resveratrol</a></li>
+              <li><a href="#" data-ingredient="Células"><i class="fa-solid fa-microscope"></i> Células Madre Vegetales</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- ACCIONES DE CABECERA -->
+      <div class="header-actions">
+        <button class="btn-quiz" onclick="openQuizModal()" type="button">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Test Biotipo
+        </button>
+        <button id="btnUserAccount" class="btn-secondary" onclick="openAuthModal('login')" type="button">
+          <i class="fa-solid fa-user-doctor"></i> Acceso / Profesionales
+        </button>
+        <button id="btnCartHeader" class="btn-cart" onclick="openCartDrawer()" type="button" aria-label="Abrir carrito de compras">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">Atelier Laura &amp; Laboratorios ZINE</p>
+      <h2 class="hero-title">Cosmética Científica Seleccionada</h2>
+      <p class="hero-desc">Catálogo oficial centralizado por líneas ZINE, biotipo cutáneo e ingredientes activos.</p>
+      
+      <!-- INDICADOR DE MODALIDAD ACTIVA (CONTROLADO POR ROL REAL) -->
+      <div class="mode-switcher-bar" id="modeBanner">
+        <div class="mode-pills">
+          <button type="button" id="pillPublico" class="mode-pill active" onclick="resetAllFilters()">
+            <i class="fa-solid fa-store"></i> Tienda Pública
+          </button>
+          <button type="button" id="pillProfesional" class="mode-pill" onclick="openAuthModal('register')">
+            <i class="fa-solid fa-user-doctor"></i> Portal Profesional <span id="profPillStatus">(Requiere Matrícula)</span>
+          </button>
+          <button type="button" id="pillDistribuidora" class="mode-pill" onclick="openAuthModal('login')">
+            <i class="fa-solid fa-crown"></i> Distribuidora
+          </button>
+        </div>
+        <p id="modeHelperText" class="mode-helper-text">Visualizando tienda pública oficial ZINE con precios al consumidor final.</p>
+      </div>
+
+      <!-- BUSCADOR GLOBAL -->
+      <div class="search-box">
+        <label for="globalSearch" class="visually-hidden">Buscar productos</label>
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="globalSearch" placeholder="Busca por nombre, código (ej: 10075), línea o principio activo...">
+        <button id="clearSearchBtn" class="clear-btn" type="button" aria-label="Limpiar búsqueda">&times;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL ADMINISTRATIVO DE LA DISTRIBUIDORA (SOLO VISIBLE CON ROL AUTORIZADO) -->
+  <section id="distributorWorkspace" class="distributor-workspace" style="display:none;" aria-label="Panel de Control de la Distribuidora">
+    <div class="admin-shell">
+      <div class="admin-shell-header">
+        <div>
+          <span class="detail-line-badge">Administración Comercial Centralizada</span>
+          <h2 class="serif" style="font-size:1.8rem;">Panel de Control — Atelier Laura</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-quiz" onclick="openEditProductModal()">
+            <i class="fa-solid fa-plus"></i> Nuevo Producto
+          </button>
+        </div>
+      </div>
+
+      <!-- KPIs EN TIEMPO REAL -->
+      <div class="admin-kpi-grid">
+        <div class="kpi-card"><span>Total Productos</span><strong id="kpiTotalProd">0</strong></div>
+        <div class="kpi-card"><span>Publicados</span><strong id="kpiPublicados">0</strong></div>
+        <div class="kpi-card"><span>Disponibles</span><strong id="kpiDisponibles">0</strong></div>
+        <div class="kpi-card"><span>Pocas Unidades</span><strong id="kpiPocasUnid">0</strong></div>
+        <div class="kpi-card"><span>Sin Stock</span><strong id="kpiSinStock">0</strong></div>
+        <div class="kpi-card"><span>Pedidos Totales</span><strong id="kpiPedidosTotal">0</strong></div>
+        <div class="kpi-card"><span>Pedidos Pendientes</span><strong id="kpiPedidosPend">0</strong></div>
+        <div class="kpi-card"><span>Prof. por Validar</span><strong id="kpiProfPend">0</strong></div>
+        <div class="kpi-card"><span>Ventas Registradas</span><strong id="kpiVentasTotales">$0</strong></div>
+      </div>
+
+      <!-- PESTAÑAS DEL PANEL -->
+      <div class="admin-tabs-bar">
+        <button type="button" class="admin-tab-btn active" data-tab="catalogo" onclick="switchAdminTab('catalogo')">
+          <i class="fa-solid fa-boxes-stacked"></i> Catálogo, Precios &amp; Stock
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="movimientos" onclick="switchAdminTab('movimientos')">
+          <i class="fa-solid fa-clock-rotate-left"></i> Historial de Stock
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="profesionales" onclick="switchAdminTab('profesionales')">
+          <i class="fa-solid fa-user-check"></i> Validación de Profesionales
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="pedidos" onclick="switchAdminTab('pedidos')">
+          <i class="fa-solid fa-receipt"></i> Gestión de Pedidos
+        </button>
+      </div>
+
+      <!-- TAB 1: CATÁLOGO CENTRALIZADO -->
+      <div class="admin-tab-panel active" id="adminTab-catalogo">
+        <div style="margin-bottom:12px;">
+          <input type="text" id="adminProdSearch" oninput="filterAdminProducts()" placeholder="Filtrar ficha maestra por SKU, nombre o línea..." style="width:100%; max-width:420px; padding:9px 14px; border-radius:20px; border:1px solid var(--border-color);">
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Producto / Línea</th>
+                <th>Precio Público</th>
+                <th>Precio Profesional</th>
+                <th>Stock / Estado</th>
+                <th>Visibilidad</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: HISTORIAL DE INVENTARIO -->
+      <div class="admin-tab-panel" id="adminTab-movimientos">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Fecha y Hora</th>
+                <th>Producto</th>
+                <th>Tipo Movimiento</th>
+                <th>Cantidad</th>
+                <th>Stock Ant. → Nuevo</th>
+                <th>Motivo</th>
+              </tr>
+            </thead>
+            <tbody id="adminStockLogsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: SOLICITUDES DE PROFESIONALES -->
+      <div class="admin-tab-panel" id="adminTab-profesionales">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Profesional</th>
+                <th>Especialidad / Matrícula</th>
+                <th>Ciudad</th>
+                <th>Estado</th>
+                <th>Resolución</th>
+              </tr>
+            </thead>
+            <tbody id="adminProfTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: PEDIDOS -->
+      <div class="admin-tab-panel" id="adminTab-pedidos">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>N° Pedido / Fecha</th>
+                <th>Comprador</th>
+                <th>Modalidad</th>
+                <th>Total Histórico</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PRINCIPAL DE PRODUCTOS -->
+  <main class="main-container">
+    <div class="catalog-header">
+      <div class="filter-indicator">
+        <span class="label">Mostrando:</span>
+        <span id="currentFilterText" class="active-filter">Catálogo Oficial Completo</span>
+        <button id="resetFilterBtn" class="reset-btn" style="display: none;" type="button">
+          <i class="fa-solid fa-xmark"></i> Restablecer filtro
+        </button>
+      </div>
+      <div style="display:flex; align-items:center; gap:16px;">
+        <label style="font-size:0.82rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="filterOnlyAvailable"> Solo con stock disponible
+        </label>
+        <div class="results-count">
+          <span id="productCount">0</span> productos encontrados
+        </div>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsContainer"></div>
+  </main>
+
+  <!-- MODAL DETALLE DE PRODUCTO -->
+  <div class="quiz-modal" id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="quiz-container detail-container">
+      <div class="quiz-header detail-header">
+        <button class="quiz-close" onclick="closeProductDetailModal()" type="button" aria-label="Cerrar ficha">&times;</button>
+        <span class="detail-line-badge" id="detailCategory">Línea ZINE</span>
+        <h3 class="serif" id="detailTitle">Nombre del Producto</h3>
+        <p id="detailSubtitle">Presentación • Código</p>
+      </div>
+      <div class="detail-body">
+        <div class="detail-media">
+          <img id="detailImg" src="" alt="">
+          <div id="detailExclusiveTag" class="exclusive-ribbon" style="display:none;">
+            <i class="fa-solid fa-shield-halved"></i> Uso Exclusivo Profesional / Gabinete
+          </div>
+        </div>
+        <div class="detail-content">
+          <div class="detail-meta-row">
+            <span class="detail-chip" id="detailPresentation"><i class="fa-solid fa-flask"></i> 50 ml</span>
+            <span class="detail-chip" id="detailCode"><i class="fa-solid fa-barcode"></i> Cód. 0000</span>
+          </div>
+          <div class="detail-section">
+            <h4>Principios Activos</h4>
+            <p id="detailActives" class="detail-actives-text"></p>
+          </div>
+          <div class="detail-section">
+            <h4>Descripción y Acción</h4>
+            <p id="detailDesc"></p>
+          </div>
+          <div class="detail-section">
+            <h4>Modo de Uso</h4>
+            <p id="detailUsage"></p>
+          </div>
+          <div class="detail-price-box">
+            <div>
+              <span class="detail-price-label" id="detailPriceRole">Precio Público</span>
+              <div class="detail-price-value" id="detailPrice">$0</div>
+              <small id="detailPriceNote" class="detail-price-note"></small>
+            </div>
+            <div class="detail-actions">
+              <button type="button" class="btn-add-cart-lg" id="detailAddCartBtn">
+                <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+              </button>
+              <button type="button" class="btn-consult" id="detailConsultBtn">
+                <i class="fa-brands fa-whatsapp"></i> Consultar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AUTENTICACIÓN Y ALTA PROFESIONAL -->
+  <div class="quiz-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <button class="quiz-close" onclick="closeAuthModal()" type="button" aria-label="Cerrar modal">&times;</button>
+        <h3 class="serif" id="authModalTitle">Cuenta Atelier Laura &amp; Portal Profesional</h3>
+        <p>Acceso seguro para clientes, profesionales matriculados y administración</p>
+      </div>
+      <div class="quiz-body">
+        <!-- VISTA SESIÓN INICIADA -->
+        <div id="loggedInProfileView" style="display:none;">
+          <div class="result-card">
+            <div class="result-header">
+              <h4 class="serif">Sesión Activa</h4>
+              <span class="result-badge" id="profSessionRole">CLIENTE</span>
+            </div>
+            <div class="result-details">
+              <div><span>Usuario:</span><strong id="profSessionName"></strong></div>
+              <div><span>Estado Profesional:</span><strong id="profSessionStatus"></strong></div>
+            </div>
+          </div>
+          <div class="quiz-footer">
+            <button type="button" class="btn-prev" onclick="handleLogout()">Cerrar Sesión</button>
+            <button type="button" class="btn-next" onclick="closeAuthModal()">Continuar</button>
+          </div>
+        </div>
+
+        <!-- VISTA GUEST: LOGIN / REGISTRO -->
+        <div id="guestAuthFormsView">
+          <div class="prof-tabs">
+            <button type="button" class="prof-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+            <button type="button" class="prof-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">Crear Cuenta / Solicitar Alta Prof.</button>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="loginEmail">Correo Electrónico *</label>
+                <input type="email" id="loginEmail" required placeholder="tu@email.com">
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Contraseña *</label>
+                <input type="password" id="loginPassword" required placeholder="••••••••">
+              </div>
+            </div>
+            <div class="quiz-footer">
+              <button type="button" class="btn-prev" onclick="closeAuthModal()">Cancelar</button>
+              <button type="submit" class="btn-next">Ingresar</button>
+            </div>
+          </form>
+
+          <form id="registerForm" style="display:none;" onsubmit="handleRegisterSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="regNombre">Nombre y Apellido *</label>
+                <input type="text" id="regNombre" required placeholder="María Laura Pérez">
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Correo Electrónico *</label>
+                <input type="email" id="regEmail" required placeholder="profesional@email.com">
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Contraseña Segura *</label>
+                <input type="password" id="regPassword" required minlength="8" placeholder="Mínimo 8 caracteres">
+              </div>
+              <div class="form-group">
+                <label for="regTelefono">Teléfono / WhatsApp *</label>
+                <input type="text" id="regTelefono" required placeholder="2284-XXXXXX">
+              </div>
+              <div class="form-group">
+                <label for="regCiudad">Ciudad *</label>
+                <input type="text" id="regCiudad" required value="Olavarría">
+              </div>
+            </div>
+
+            <div style="margin-top:14px; padding:12px; background:#F8FAFC; border-radius:8px; border:1px solid var(--border-color);">
+              <label style="display:flex; align-items:center; gap:8px; font-weight:600; font-size:0.84rem; cursor:pointer;">
+                <input type="checkbox" id="regEsProfesional" onchange="toggleProfFields()">
+                Soy profesional de la estética / salud y solicito acceso a precios de gabinete
+              </label>
+              <div id="profExtraFields" class="form-grid" style="display:none; margin-top:12px;">
+                <div class="form-group">
+                  <label for="regEspecialidad">Especialidad *</label>
+                  <select id="regEspecialidad">
+                    <option value="Cosmetología">Cosmetología</option>
+                    <option value="Cosmiatría">Cosmiatría</option>
+                    <option value="Estética Facial y Corporal">Estética Facial y Corporal</option>
+                    <option value="Kinesiología Dermatofuncional">Kinesiología Dermatofuncional</option>
+                    <option value="Dermatología / Medicina">Dermatología / Medicina</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="regMatricula">Matrícula / Certificado Habilitante *</label>
+                  <input type="text" id="regMatricula" placeholder="Ej: MP 12345">
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-footer">
+              <button type="button" class="btn-prev" onclick="closeAuthModal()">Cancelar</button>
+              <button type="submit" class="btn-next">Registrarme</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDICIÓN / CREACIÓN DE PRODUCTO CENTRALIZADO (ADMIN) -->
+  <div class="quiz-modal" id="adminProductModal" role="dialog" aria-modal="true">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <button class="quiz-close" onclick="closeEditProductModal()" type="button">&times;</button>
+        <h3 class="serif" id="prodModalHeading">Ficha Centralizada de Producto</h3>
+        <p>Los cambios se sincronizan automáticamente en tienda pública y portal profesional</p>
+      </div>
+      <div class="quiz-body">
+        <form id="adminProductForm" onsubmit="handleSaveAdminProduct(event)">
+          <input type="hidden" id="editProdId">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="editProdSku">Código SKU *</label>
+              <input type="text" id="editProdSku" required>
+            </div>
+            <div class="form-group">
+              <label for="editProdNombre">Nombre del Producto *</label>
+              <input type="text" id="editProdNombre" required>
+            </div>
+            <div class="form-group">
+              <label for="editProdCategoria">Línea / Categoría *</label>
+              <input type="text" id="editProdCategoria" required>
+            </div>
+            <div class="form-group">
+              <label for="editProdPresentacion">Presentación *</label>
+              <input type="text" id="editProdPresentacion" required placeholder="Ej: 50 ml">
+            </div>
+            <div class="form-group">
+              <label for="editProdPrecioPub">Precio Público (dejar vacío si es exclusivo prof.)</label>
+              <input type="number" id="editProdPrecioPub" min="0" step="1">
+            </div>
+            <div class="form-group">
+              <label for="editProdPrecioProf">Precio Profesional (ARS) *</label>
+              <input type="number" id="editProdPrecioProf" min="0" step="1" required>
+            </div>
+            <div class="form-group">
+              <label for="editProdImagen">Ruta o URL de Imagen</label>
+              <input type="text" id="editProdImagen" placeholder="img/productos/9810.png">
+            </div>
+            <div class="form-group">
+              <label for="editProdEstadoDisp">Estado de Disponibilidad</label>
+              <select id="editProdEstadoDisp">
+                <option value="disponible">Disponible</option>
+                <option value="ultimas_unidades">Últimas unidades</option>
+                <option value="sin_stock">Sin stock</option>
+                <option value="proximamente">Próximamente disponible</option>
+                <option value="discontinuado">Producto discontinuado</option>
+                <option value="no_publicado">No publicado</option>
+              </select>
+            </div>
+            <div class="form-group" id="stockInicialGroup">
+              <label for="editProdStockInicial">Stock Inicial</label>
+              <input type="number" id="editProdStockInicial" min="0" value="10">
+            </div>
+            <div class="form-group">
+              <label for="editProdActivos">Principios Activos (separados por coma)</label>
+              <input type="text" id="editProdActivos" placeholder="Ácido Hialurónico, Niacinamida">
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="editProdDesc">Descripción *</label>
+            <textarea id="editProdDesc" rows="2" required></textarea>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="editProdUso">Modo de Uso (Domicilio y Gabinete)</label>
+            <textarea id="editProdUso" rows="2"></textarea>
+          </div>
+          <div style="display:flex; gap:20px; margin-top:12px; font-size:0.82rem;">
+            <label><input type="checkbox" id="editProdPublicado" checked> Publicado en tienda</label>
+            <label><input type="checkbox" id="editProdExclusivo"> Exclusivo Profesional (ocultar en tienda pública)</label>
+          </div>
+          <div class="quiz-footer">
+            <button type="button" class="btn-prev" onclick="closeEditProductModal()">Cancelar</button>
+            <button type="submit" class="btn-next">Guardar Cambios</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AJUSTE DE STOCK AUDITADO (ADMIN) -->
+  <div class="quiz-modal" id="stockAdjustModal" role="dialog" aria-modal="true">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <button class="quiz-close" onclick="closeStockAdjustModal()" type="button">&times;</button>
+        <h3 class="serif">Movimiento Auditado de Inventario</h3>
+        <p id="stockProdTitle">Producto</p>
+      </div>
+      <div class="quiz-body">
+        <form onsubmit="handleStockAdjustSubmit(event)">
+          <input type="hidden" id="stockProdId">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="stockMoveType">Tipo de Movimiento *</label>
+              <select id="stockMoveType" required>
+                <option value="ingreso">Ingreso de mercadería (+)</option>
+                <option value="cancelacion_devolucion">Devolución de cliente (+)</option>
+                <option value="egreso">Egreso manual (-)</option>
+                <option value="danado">Producto dañado (-)</option>
+                <option value="vencido">Producto vencido (-)</option>
+                <option value="ajuste_inventario">Ajuste de inventario (+)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="stockMoveQty">Cantidad de Unidades *</label>
+              <input type="number" id="stockMoveQty" min="1" required>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="stockMoveReason">Motivo del movimiento *</label>
+            <input type="text" id="stockMoveReason" required placeholder="Ej: Reposición pedido ZINE #402">
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="stockMoveObs">Observaciones</label>
+            <input type="text" id="stockMoveObs">
+          </div>
+          <div class="quiz-footer">
+            <button type="button" class="btn-prev" onclick="closeStockAdjustModal()">Cancelar</button>
+            <button type="submit" class="btn-next">Registrar Movimiento</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER CARRITO DE COMPRAS -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="cart-drawer-header">
+      <div>
+        <h3 class="serif"><i class="fa-solid fa-bag-shopping"></i> Tu Pedido</h3>
+        <span class="cart-role-tag" id="cartRoleBadge">Tarifa Público General</span>
+      </div>
+      <button type="button" class="quiz-close" onclick="closeCartDrawer()" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsContainer"></div>
+
+    <div class="cart-drawer-footer">
+      <div class="shipping-box">
+        <h4><i class="fa-solid fa-truck-fast"></i> Envío</h4>
+        <div class="shipping-controls">
+          <div class="form-group">
+            <label for="shippingZone">Destino:</label>
+            <select id="shippingZone" onchange="updateCartUI()">
+              <option value="olavarria">Olavarría (Gratis &gt; $50.000)</option>
+              <option value="pais">Resto del País (Gratis &gt; $300.000)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="shippingCarrier">Transporte:</label>
+            <select id="shippingCarrier" onchange="updateCartUI()">
+              <option value="Via Cargo">Vía Cargo</option>
+              <option value="Andreani">Andreani</option>
+            </select>
+          </div>
+        </div>
+        <div class="shipping-progress-wrap">
+          <div class="shipping-progress-bar">
+            <div class="shipping-progress-fill" id="shippingProgressFill"></div>
+          </div>
+          <p id="shippingStatusMsg" class="shipping-status-msg"></p>
+        </div>
+      </div>
+
+      <form onsubmit="handleSecureCheckout(event)" class="checkout-mini-form">
+        <input type="text" id="chkNombre" required placeholder="Nombre y Apellido *">
+        <input type="email" id="chkEmail" required placeholder="Correo electrónico *">
+        <input type="text" id="chkTelefono" required placeholder="Teléfono / WhatsApp *">
+        <input type="text" id="chkDireccion" required placeholder="Dirección / Localidad de entrega *">
+        <select id="chkMedioPago">
+          <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+          <option value="Mercado Pago / Link">Mercado Pago / Link de Pago</option>
+          <option value="Efectivo en Olavarría">Efectivo (Solo Olavarría)</option>
+        </select>
+
+        <div class="cart-totals">
+          <div class="total-row"><span>Subtotal:</span><strong id="cartSubtotal">$0</strong></div>
+          <div class="total-row"><span>Envío (<span id="cartCarrierLabel">Vía Cargo</span>):</span><strong id="cartShippingCost">A coordinar</strong></div>
+          <div class="total-row grand-total"><span>Total estimado:</span><strong id="cartGrandTotal">$0</strong></div>
+        </div>
+
+        <button type="submit" class="btn-next btn-checkout-wa">
+          <i class="fa-solid fa-lock"></i> Confirmar Pedido y Enviar por WhatsApp
+        </button>
+      </form>
+      <button type="button" class="btn-clear-cart" onclick="clearCart()">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- MODAL TEST DE BIOTIPO -->
+  <div class="quiz-modal" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <button class="quiz-close" onclick="closeQuizModal()" type="button">&times;</button>
+        <h3 class="serif" id="quizTitle">Autoevaluación Cosmetológica</h3>
+        <p>Determina tu Biotipo y Fototipo (Escala Fitzpatrick)</p>
+      </div>
+      <div class="quiz-body">
+        <div class="quiz-progress"><div class="quiz-progress-bar" id="progressBar"></div></div>
+        <div class="quiz-step active" id="quizStep1">
+          <h4>1. ¿Cómo sientes tu piel por las mañanas o después de lavarla?</h4>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectQuizOption('q1', 'seco', this)"><div class="option-radio"></div><div><h5>Tirante, opaca o áspera</h5><p>Poros poco visibles, tendencia a deshidratación.</p></div></div>
+            <div class="option-card" onclick="selectQuizOption('q1', 'graso', this)"><div class="option-radio"></div><div><h5>Brillante en todo el rostro y poros dilatados</h5><p>Tendencia a seborrea o imperfecciones.</p></div></div>
+            <div class="option-card" onclick="selectQuizOption('q1', 'mixto', this)"><div class="option-radio"></div><div><h5>Brillo en Zona T y mejillas normales/secas</h5><p>Combinación de zonas oleosas y mates.</p></div></div>
+            <div class="option-card" onclick="selectQuizOption('q1', 'sensible', this)"><div class="option-radio"></div><div><h5>Reactiva, enrojecida o con ardor</h5><p>Sensible a cambios térmicos o cosméticos.</p></div></div>
+          </div>
+        </div>
+        <div class="quiz-step" id="quizStep2">
+          <h4>2. ¿Cuál es tu prioridad principal?</h4>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectQuizOption('q2', 'antiage', this)"><div class="option-radio"></div><div><h5>Arrugas y pérdida de firmeza</h5><p>Efecto tensor y estimulación de colágeno.</p></div></div>
+            <div class="option-card" onclick="selectQuizOption('q2', 'manchas', this)"><div class="option-radio"></div><div><h5>Manchas y tono desigual</h5><p>Luminosidad y acción despigmentante.</p></div></div>
+            <div class="option-card" onclick="selectQuizOption('q2', 'acne', this)"><div class="option-radio"></div><div><h5>Poros obstruidos e inflamación</h5><p>Seborregulación y calma cutánea.</p></div></div>
+          </div>
+        </div>
+        <div class="quiz-step" id="quizStep3">
+          <h4>3. ¿Cómo reacciona tu piel ante el sol sin protección?</h4>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectQuizOption('q3', 'fototipo1', this)"><div class="option-radio"></div><div><h5>Se quema siempre, nunca se broncea</h5><p>Piel muy clara / alta sensibilidad UV.</p></div></div>
+            <div class="option-card" onclick="selectQuizOption('q3', 'fototipo2', this)"><div class="option-radio"></div><div><h5>Se quema fácilmente, se broncea poco</h5><p>Piel clara.</p></div></div>
+            <div class="option-card" onclick="selectQuizOption('q3', 'fototipo3', this)"><div class="option-radio"></div><div><h5>Se quema moderadamente, se broncea gradualmente</h5><p>Piel tono medio.</p></div></div>
+          </div>
+        </div>
+        <div class="quiz-step" id="quizResultStep">
+          <div class="result-card">
+            <div class="result-header"><h4 class="serif">Tu Perfil Cutáneo ZINE</h4><span class="result-badge">Diagnóstico</span></div>
+            <div class="result-details">
+              <div><span>Biotipo Identificado:</span><strong id="resBiotipo"></strong></div>
+              <div><span>Fototipo Solar:</span><strong id="resFototipo"></strong></div>
+            </div>
+          </div>
+          <div id="quizRecommendedGrid" class="products-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));"></div>
+        </div>
+        <div class="quiz-footer">
+          <button id="btnQuizPrev" class="btn-prev" onclick="prevQuizStep()" style="display:none;" type="button">Anterior</button>
+          <button id="btnQuizNext" class="btn-next" onclick="nextQuizStep()" disabled type="button">Siguiente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Atelier Laura</h3>
+        <p>Distribuidora Oficial de Laboratorios ZINE. Asesoramiento cosmetológico personalizado en Olavarría y región.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Envíos y Logística</h3>
+        <p><i class="fa-solid fa-truck"></i> Envíos por Vía Cargo y Andreani</p>
+        <p><i class="fa-solid fa-gift"></i> Olavarría: Envío gratis en compras &gt; $50.000</p>
+        <p><i class="fa-solid fa-map-location-dot"></i> Resto del país: Envío gratis en compras &gt; $300.000</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contacto Directo</h3>
+        <p><i class="fa-solid fa-location-dot"></i> Olavarría, Buenos Aires</p>
+        <p><i class="fa-solid fa-envelope"></i> consultas@atelierlaura.com.ar</p>
+        <p><i class="fa-brands fa-whatsapp"></i> +54 9 2284 00-0000</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Atelier Laura - Distribuidora Zine. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
