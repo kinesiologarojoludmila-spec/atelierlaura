@@ -27,8 +27,9 @@
     </div>
   </aside>
 
-  <!-- CABECERA Y NAVEGACIÓN -->
+  <!-- CABECERA FIJA DE DOBLE LÍNEA -->
   <header class="site-header">
+    <!-- LÍNEA 1: LOGO + ACCIONES -->
     <div class="header-container">
       <a href="#" class="brand-logo" aria-label="Atelier Laura - Inicio" onclick="resetAllFilters(); return false;">
         <div class="logo-monogram">LA</div>
@@ -38,108 +39,12 @@
         </div>
       </a>
 
-      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú" aria-expanded="false">
-  <i class="fa-solid fa-bars"></i>
-</button>
-
-      <nav class="main-nav" aria-label="Menú principal">
-        <ul class="nav-links">
-          <!-- SECCIÓN 1: LÍNEAS ZINE -->
-          <li class="nav-item dropdown">
-            <a href="#lineas" class="nav-link">
-              Líneas Zine <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </a>
-            <div class="dropdown-menu megamenu">
-              <div class="megamenu-grid">
-                <div class="menu-col">
-                  <h4><i class="fa-solid fa-sparkles"></i> Cuidado &amp; Necesidades</h4>
-                  <ul>
-                    <li><a href="#" data-category="HIGIENE">Higiene</a></li>
-                    <li><a href="#" data-category="DESCONGESTIVOS">Descongestivos</a></li>
-                    <li><a href="#" data-category="ABRASIVOS">Abrasivos</a></li>
-                    <li><a href="#" data-category="HIDRATANTES">Hidratantes</a></li>
-                    <li><a href="#" data-category="DESPIGMENTANTES">Despigmentantes</a></li>
-                    <li><a href="#" data-category="RENOVADORES CELULARES EN CREMA">Renovadores Celulares en Crema</a></li>
-                    <li><a href="#" data-category="CELULAS MADRE">Células Madre</a></li>
-                    <li><a href="#" data-category="TENSORES">Tensores</a></li>
-                    <li><a href="#" data-category="AREAS ESPECIALES">Áreas Especiales (Ojos &amp; Labios)</a></li>
-                    <li><a href="#" data-category="ACTIVOS EN SOLUCION">Activos en Solución</a></li>
-                  </ul>
-                </div>
-                <div class="menu-col">
-                  <h4><i class="fa-solid fa-bottle-droplet"></i> Fórmulas &amp; Máscaras</h4>
-                  <ul>
-                    <li><a href="#" data-category="VITAMINA C">Vitamina C</a></li>
-                    <li><a href="#" data-category="HIALURONICO">Hialurónico</a></li>
-                    <li><a href="#" data-category="ANTIOXIDANTES">Antioxidantes</a></li>
-                    <li><a href="#" data-category="BTX EFECTO BOTOX">BTX Efecto Tipo Botox®</a></li>
-                    <li><a href="#" data-category="ANTI AGE">Anti Age</a></li>
-                    <li><a href="#" data-category="ACNE Y PIELES SENSIBLES">Acné y Pieles Sensibles</a></li>
-                    <li><a href="#" data-category="MASCARAS CREMOSAS">Máscaras Cremosas</a></li>
-                    <li><a href="#" data-category="MASCARAS DE ARCILLA">Máscaras de Arcilla</a></li>
-                    <li><a href="#" data-category="SPLASH FACIAL">Splash Facial</a></li>
-                  </ul>
-                </div>
-                <div class="menu-col">
-                  <h4><i class="fa-solid fa-flask"></i> Específicos &amp; Líneas Activas</h4>
-                  <ul>
-                    <li><a href="#" data-category="PIELES CON AFECCIONES SISTEMICAS">Pieles con Afecciones Sistémicas</a></li>
-                    <li><a href="#" data-category="ACIDOS RENOVADORES CELULARES">Ácidos Renovadores Celulares</a></li>
-                    <li><a href="#" data-category="PROTECCION SOLAR">Protección Solar</a></li>
-                    <li><a href="#" data-category="LINEA AZELAIC">Línea Azelaic</a></li>
-                    <li><a href="#" data-category="LINEA CENTELLA">Línea Centella</a></li>
-                    <li><a href="#" data-category="LINEA RETINAL">Línea Retinal</a></li>
-                    <li><a href="#" data-category="LINEA GHK-CU">Línea GHK-Cu (Péptidos de Cobre)</a></li>
-                    <li><a href="#" data-category="CODIGO 2">Línea Código 2 (Viales)</a></li>
-                    <li><a href="#" data-category="CODIGO 3">Línea Código 3 (Viales)</a></li>
-                    <li><a href="#" data-category="PRODUCTOS CORPORALES">Productos Corporales</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <!-- SECCIÓN 2: POR BIOTIPO -->
-          <li class="nav-item dropdown">
-            <a href="#biotipo" class="nav-link">
-              Por Biotipo <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </a>
-            <ul class="dropdown-menu simple-menu">
-              <li><a href="#" data-biotipo="seco"><i class="fa-solid fa-droplet-slash"></i> Piel Seca / Alípica</a></li>
-              <li><a href="#" data-biotipo="graso"><i class="fa-solid fa-pump-soap"></i> Piel Grasa / Acneica</a></li>
-              <li><a href="#" data-biotipo="mixto"><i class="fa-solid fa-circle-half-stroke"></i> Piel Mixta</a></li>
-              <li><a href="#" data-biotipo="sensible"><i class="fa-solid fa-heart-pulse"></i> Piel Sensible / Rosácea</a></li>
-              <li><a href="#" data-biotipo="madura"><i class="fa-solid fa-feather"></i> Piel Madura / Involutiva</a></li>
-            </ul>
-          </li>
-
-          <!-- SECCIÓN 3: INGREDIENTES -->
-          <li class="nav-item dropdown">
-            <a href="#ingredientes" class="nav-link">
-              Ingredientes <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </a>
-            <ul class="dropdown-menu simple-menu">
-              <li><a href="#" data-ingredient="Hialurónico"><i class="fa-solid fa-vial"></i> Ácido Hialurónico</a></li>
-              <li><a href="#" data-ingredient="Vitamina C"><i class="fa-solid fa-sun"></i> Vitamina C</a></li>
-              <li><a href="#" data-ingredient="Retin"><i class="fa-solid fa-dna"></i> Retinol / Retinal / Vit. A</a></li>
-              <li><a href="#" data-ingredient="Salicílico"><i class="fa-solid fa-filter"></i> Ácido Salicílico / Glicólico</a></li>
-              <li><a href="#" data-ingredient="Azelaico"><i class="fa-solid fa-shield-halved"></i> Ácido Azelaico</a></li>
-              <li><a href="#" data-ingredient="Centella"><i class="fa-solid fa-seedling"></i> Centella Asiática</a></li>
-              <li><a href="#" data-ingredient="GHK"><i class="fa-solid fa-atom"></i> Péptidos / GHK-Cu / DMAE</a></li>
-              <li><a href="#" data-ingredient="Niacinamida"><i class="fa-solid fa-sparkles"></i> Niacinamida / Resveratrol</a></li>
-              <li><a href="#" data-ingredient="Células"><i class="fa-solid fa-microscope"></i> Células Madre Vegetales</a></li>
-            </ul>
-          </li>
-        </ul>
-      </nav>
-
-      <!-- ACCIONES DE CABECERA -->
       <div class="header-actions">
         <button class="btn-quiz" onclick="openQuizModal()" type="button">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Test Biotipo
+          <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Test Biotipo</span>
         </button>
         <button id="btnUserAccount" class="btn-secondary" onclick="openAuthModal('login')" type="button">
-          <i class="fa-solid fa-user-doctor"></i> Acceso / Profesionales
+          <i class="fa-solid fa-user-doctor"></i> <span>Acceso / Profesionales</span>
         </button>
         <button id="btnCartHeader" class="btn-cart" onclick="openCartDrawer()" type="button" aria-label="Abrir carrito de compras">
           <i class="fa-solid fa-bag-shopping"></i>
@@ -147,6 +52,98 @@
         </button>
       </div>
     </div>
+
+    <!-- LÍNEA 2: BARRA MÁS CLARITA CON DESPLEGABLES -->
+    <nav class="sub-navbar" aria-label="Menú de categorías">
+      <ul class="nav-links">
+        <!-- SECCIÓN 1: LÍNEAS ZINE -->
+        <li class="nav-item dropdown">
+          <button type="button" class="nav-link" aria-expanded="false">
+            Líneas Zine <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-menu megamenu">
+            <div class="megamenu-grid">
+              <div class="menu-col">
+                <h4><i class="fa-solid fa-sparkles"></i> Cuidado &amp; Necesidades</h4>
+                <ul>
+                  <li><a href="#" data-category="HIGIENE">Higiene</a></li>
+                  <li><a href="#" data-category="DESCONGESTIVOS">Descongestivos</a></li>
+                  <li><a href="#" data-category="ABRASIVOS">Abrasivos</a></li>
+                  <li><a href="#" data-category="HIDRATANTES">Hidratantes</a></li>
+                  <li><a href="#" data-category="DESPIGMENTANTES">Despigmentantes</a></li>
+                  <li><a href="#" data-category="RENOVADORES CELULARES EN CREMA">Renovadores Celulares en Crema</a></li>
+                  <li><a href="#" data-category="CELULAS MADRE">Células Madre</a></li>
+                  <li><a href="#" data-category="TENSORES">Tensores</a></li>
+                  <li><a href="#" data-category="AREAS ESPECIALES">Áreas Especiales (Ojos &amp; Labios)</a></li>
+                  <li><a href="#" data-category="ACTIVOS EN SOLUCION">Activos en Solución</a></li>
+                </ul>
+              </div>
+              <div class="menu-col">
+                <h4><i class="fa-solid fa-bottle-droplet"></i> Fórmulas &amp; Máscaras</h4>
+                <ul>
+                  <li><a href="#" data-category="VITAMINA C">Vitamina C</a></li>
+                  <li><a href="#" data-category="HIALURONICO">Hialurónico</a></li>
+                  <li><a href="#" data-category="ANTIOXIDANTES">Antioxidantes</a></li>
+                  <li><a href="#" data-category="BTX EFECTO BOTOX">BTX Efecto Tipo Botox®</a></li>
+                  <li><a href="#" data-category="ANTI AGE">Anti Age</a></li>
+                  <li><a href="#" data-category="ACNE Y PIELES SENSIBLES">Acné y Pieles Sensibles</a></li>
+                  <li><a href="#" data-category="MASCARAS CREMOSAS">Máscaras Cremosas</a></li>
+                  <li><a href="#" data-category="MASCARAS DE ARCILLA">Máscaras de Arcilla</a></li>
+                  <li><a href="#" data-category="SPLASH FACIAL">Splash Facial</a></li>
+                </ul>
+              </div>
+              <div class="menu-col">
+                <h4><i class="fa-solid fa-flask"></i> Específicos &amp; Líneas Activas</h4>
+                <ul>
+                  <li><a href="#" data-category="PIELES CON AFECCIONES SISTEMICAS">Pieles con Afecciones Sistémicas</a></li>
+                  <li><a href="#" data-category="ACIDOS RENOVADORES CELULARES">Ácidos Renovadores Celulares</a></li>
+                  <li><a href="#" data-category="PROTECCION SOLAR">Protección Solar</a></li>
+                  <li><a href="#" data-category="LINEA AZELAIC">Línea Azelaic</a></li>
+                  <li><a href="#" data-category="LINEA CENTELLA">Línea Centella</a></li>
+                  <li><a href="#" data-category="LINEA RETINAL">Línea Retinal</a></li>
+                  <li><a href="#" data-category="LINEA GHK-CU">Línea GHK-Cu (Péptidos de Cobre)</a></li>
+                  <li><a href="#" data-category="CODIGO 2">Línea Código 2 (Viales)</a></li>
+                  <li><a href="#" data-category="CODIGO 3">Línea Código 3 (Viales)</a></li>
+                  <li><a href="#" data-category="PRODUCTOS CORPORALES">Productos Corporales</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- SECCIÓN 2: POR BIOTIPO -->
+        <li class="nav-item dropdown">
+          <button type="button" class="nav-link" aria-expanded="false">
+            Por Biotipo <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu simple-menu">
+            <li><a href="#" data-biotipo="seco"><i class="fa-solid fa-droplet-slash"></i> Piel Seca / Alípica</a></li>
+            <li><a href="#" data-biotipo="graso"><i class="fa-solid fa-pump-soap"></i> Piel Grasa / Acneica</a></li>
+            <li><a href="#" data-biotipo="mixto"><i class="fa-solid fa-circle-half-stroke"></i> Piel Mixta</a></li>
+            <li><a href="#" data-biotipo="sensible"><i class="fa-solid fa-heart-pulse"></i> Piel Sensible / Rosácea</a></li>
+            <li><a href="#" data-biotipo="madura"><i class="fa-solid fa-feather"></i> Piel Madura / Involutiva</a></li>
+          </ul>
+        </li>
+
+        <!-- SECCIÓN 3: INGREDIENTES -->
+        <li class="nav-item dropdown">
+          <button type="button" class="nav-link" aria-expanded="false">
+            Ingredientes <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu simple-menu">
+            <li><a href="#" data-ingredient="Hialurónico"><i class="fa-solid fa-vial"></i> Ácido Hialurónico</a></li>
+            <li><a href="#" data-ingredient="Vitamina C"><i class="fa-solid fa-sun"></i> Vitamina C</a></li>
+            <li><a href="#" data-ingredient="Retin"><i class="fa-solid fa-dna"></i> Retinol / Retinal / Vit. A</a></li>
+            <li><a href="#" data-ingredient="Salicílico"><i class="fa-solid fa-filter"></i> Ácido Salicílico / Glicólico</a></li>
+            <li><a href="#" data-ingredient="Azelaico"><i class="fa-solid fa-shield-halved"></i> Ácido Azelaico</a></li>
+            <li><a href="#" data-ingredient="Centella"><i class="fa-solid fa-seedling"></i> Centella Asiática</a></li>
+            <li><a href="#" data-ingredient="GHK"><i class="fa-solid fa-atom"></i> Péptidos / GHK-Cu / DMAE</a></li>
+            <li><a href="#" data-ingredient="Niacinamida"><i class="fa-solid fa-sparkles"></i> Niacinamida / Resveratrol</a></li>
+            <li><a href="#" data-ingredient="Células"><i class="fa-solid fa-microscope"></i> Células Madre Vegetales</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
   </header>
 
   <!-- HERO BANNER -->

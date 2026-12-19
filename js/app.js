@@ -173,6 +173,14 @@ function applyRoleVisualMode() {
 // ============================================================================
 // FILTROS, BÚSQUEDA Y RENDERIZADO DE CATÁLOGO CENTRALIZADO
 // ============================================================================
+function closeAllDropdowns() {
+  document.querySelectorAll('.nav-item.dropdown.is-open').forEach(el => {
+    el.classList.remove('is-open');
+    const btn = el.querySelector('.nav-link');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  });
+}
+
 function bindFilterGroup(selector, filterKey) {
   document.querySelectorAll(selector).forEach(el => {
     el.addEventListener('click', (e) => {
@@ -186,6 +194,13 @@ function bindFilterGroup(selector, filterKey) {
         [filterKey]: el.dataset[filterKey]
       };
       applyAllFilters();
+      closeAllDropdowns();
+
+      // Desplaza suavemente hacia las cremas filtradas
+      const catalog = document.querySelector('.main-container');
+      if (catalog) {
+        catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 }
@@ -216,29 +231,26 @@ function bindNavigationEvents() {
     applyAllFilters();
   });
 
-  // --- MENÚ HAMBURGUESA Y SUBMENÚS EN MÓVIL/TABLET ---
-  const menuToggle = document.getElementById('mobileMenuToggle');
-  const mainNav = document.querySelector('.main-nav');
-
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-
-  document.querySelectorAll('.nav-item.dropdown > .nav-link').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      if (window.innerWidth <= 992) {
-        e.preventDefault();
-        const parent = link.closest('.nav-item.dropdown');
-        const wasOpen = parent.classList.contains('is-open');
-        document.querySelectorAll('.nav-item.dropdown.is-open').forEach((el) => {
-          el.classList.remove('is-open');
-        });
-        if (!wasOpen) parent.classList.add('is-open');
+  // Abrir / cerrar desplegables de la barra fija (Líneas Zine, Biotipo, Ingredientes)
+  document.querySelectorAll('.sub-navbar .nav-item.dropdown > .nav-link').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const parent = btn.closest('.nav-item.dropdown');
+      const wasOpen = parent.classList.contains('is-open');
+      closeAllDropdowns();
+      if (!wasOpen) {
+        parent.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
       }
     });
+  });
+
+  // Cerrar desplegables al hacer clic afuera
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.sub-navbar')) {
+      closeAllDropdowns();
+    }
   });
 }
 
