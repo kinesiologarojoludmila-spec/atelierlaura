@@ -215,6 +215,31 @@ function bindNavigationEvents() {
     state.filters.onlyAvailable = e.target.checked;
     applyAllFilters();
   });
+
+  // --- MENÚ HAMBURGUESA Y SUBMENÚS EN MÓVIL/TABLET ---
+  const menuToggle = document.getElementById('mobileMenuToggle');
+  const mainNav = document.querySelector('.main-nav');
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  document.querySelectorAll('.nav-item.dropdown > .nav-link').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 992) {
+        e.preventDefault();
+        const parent = link.closest('.nav-item.dropdown');
+        const wasOpen = parent.classList.contains('is-open');
+        document.querySelectorAll('.nav-item.dropdown.is-open').forEach((el) => {
+          el.classList.remove('is-open');
+        });
+        if (!wasOpen) parent.classList.add('is-open');
+      }
+    });
+  });
 }
 
 window.resetAllFilters = function () {
