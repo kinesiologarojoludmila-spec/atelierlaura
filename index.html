@@ -117,11 +117,10 @@
             Por Biotipo <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
           </button>
           <ul class="dropdown-menu simple-menu">
-            <li><a href="#" data-biotipo="seco"><i class="fa-solid fa-droplet-slash"></i> Piel Seca / Alípica</a></li>
-            <li><a href="#" data-biotipo="graso"><i class="fa-solid fa-pump-soap"></i> Piel Grasa / Acneica</a></li>
-            <li><a href="#" data-biotipo="mixto"><i class="fa-solid fa-circle-half-stroke"></i> Piel Mixta</a></li>
-            <li><a href="#" data-biotipo="sensible"><i class="fa-solid fa-heart-pulse"></i> Piel Sensible / Rosácea</a></li>
-            <li><a href="#" data-biotipo="madura"><i class="fa-solid fa-feather"></i> Piel Madura / Involutiva</a></li>
+            <li><a href="#" data-biotipo="seca"><i class="fa-solid fa-droplet-slash"></i> Piel Seca / Alípica</a></li>
+            <li><a href="#" data-biotipo="grasa"><i class="fa-solid fa-pump-soap"></i> Piel Grasa </a></li>
+            <li><a href="#" data-biotipo="mixta"><i class="fa-solid fa-circle-half-stroke"></i> Piel Mixta</a></li>
+            <li><a href="#" data-biotipo="normal"><i class="fa-solid fa-heart-pulse"></i> Piel Normal</a></li>
           </ul>
         </li>
 
@@ -188,6 +187,10 @@
           <h2 class="serif" style="font-size:1.8rem;">Panel de Control — Atelier Laura</h2>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" onclick="handleSyncProductsToFirestore()">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Sincronizar productos a Firestore
+          </button>
           <button type="button" class="btn-quiz" onclick="openEditProductModal()">
             <i class="fa-solid fa-plus"></i> Nuevo Producto
           </button>
@@ -559,6 +562,22 @@
             <label><input type="checkbox" id="editProdPublicado" checked> Publicado en tienda</label>
             <label><input type="checkbox" id="editProdExclusivo"> Exclusivo Profesional (ocultar en tienda pública)</label>
           </div>
+          <fieldset>
+  <legend>Biotipos recomendados</legend>
+  <label><input type="checkbox" name="biotipo" value="normal"> Normal</label>
+  <label><input type="checkbox" name="biotipo" value="seca"> Seca</label>
+  <label><input type="checkbox" name="biotipo" value="mixta"> Mixta</label>
+  <label><input type="checkbox" name="biotipo" value="grasa"> Grasa</label>
+</fieldset>
+
+<fieldset>
+  <legend>Condiciones / Subcategorías</legend>
+  <label><input type="checkbox" name="condicion" value="sensible_reactiva"> Sensible o Reactiva</label>
+  <label><input type="checkbox" name="condicion" value="deshidratada"> Deshidratada</label>
+  <label><input type="checkbox" name="condicion" value="acneica"> Acneica</label>
+  <label><input type="checkbox" name="condicion" value="hiperpigmentada"> Hiperpigmentada</label>
+  <label><input type="checkbox" name="condicion" value="crono_fotoenvejecida"> Crono/Fotoenvejecida</label>
+</fieldset>
           <div class="quiz-footer">
             <button type="button" class="btn-prev" onclick="closeEditProductModal()">Cancelar</button>
             <button type="submit" class="btn-next">Guardar Cambios</button>

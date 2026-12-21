@@ -6,6 +6,39 @@ import { BackendService } from './supabase-service.js';
 import { getFallbackProductImage } from './catalog-data.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { auth } from './firebase.js';
+import {
+  fetchProductsFromFirestore,
+  saveProductToFirestore,
+  syncLocalProductsToFirestore
+} from './firebase-catalogo.js';
+
+const BIOTIPOS_CONFIG = [
+  { key: "normal", label: "Normal" },
+  { key: "seca", label: "Seca" },
+  { key: "mixta", label: "Mixta" },
+  { key: "grasa", label: "Grasa" }
+];
+
+const CONDICIONES_CONFIG = [
+  { key: "sensible_reactiva", label: "Sensible o Reactiva" },
+  { key: "deshidratada", label: "Deshidratada" },
+  { key: "acneica", label: "Acneica" },
+  { key: "hiperpigmentada", label: "Hiperpigmentada" },
+  { key: "crono_fotoenvejecida", label: "Crono/Fotoenvejecida" }
+];
+
+function leerPayloadProductoAdmin(form) {
+  const biotipos_recomendados = [...form.querySelectorAll('input[name="biotipo"]:checked')]
+    .map((el) => el.value);
+
+  const subcategorias_condiciones = [...form.querySelectorAll('input[name="condicion"]:checked')]
+    .map((el) => el.value);
+
+  return {
+    biotipos_recomendados,
+    subcategorias_condiciones
+  };
+}
 
 const backend = new BackendService();
 window.backend = backend;
@@ -105,7 +138,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function refreshSessionAndCatalog() {
   state.profile = await backend.getCurrentProfile();
-  state.products = await backend.getCatalogForRole(state.profile);
+ try {
+    const firestoreProducts = await fetchProductsFromFirestore();
+    state.products = firestoreProducts.length
+      ? firestoreProducts
+      : await backend.getCatalogForRole(state.profile);
+  } catch (err) {
+    console.warn('Fallback a catálogo local/backend:', err);
+    state.products = await backend.getCatalogForRole(state.profile);
+  }
+
   applyRoleVisualMode();
   applyAllFilters();
 
@@ -782,6 +824,10 @@ window.openEditProductModal = function (productId = null) {
   form.reset();
   document.getElementById('editProdId').value = '';
 
+  // Limpiar siempre biotipos y condiciones antes de cargar
+  form.querySelectorAll('input[name="biotipo"]').forEach(el => { el.checked = false; });
+  form.querySelectorAll('input[name="condicion"]').forEach(el => { el.checked = false; });
+
   if (productId) {
     const p = state.products.find(x => x.id === productId);
     if (!p) return;
@@ -801,6 +847,22 @@ window.openEditProductModal = function (productId = null) {
     document.getElementById('editProdExclusivo').checked = Boolean(p.exclusivo_profesional);
     document.getElementById('editProdPublicado').checked = Boolean(p.publicado);
     document.getElementById('stockInicialGroup').style.display = 'none';
+
+    // Compatibilidad por si algún producto viejo solo tenía `biotipo` en singular
+    const biotiposGuardados = Array.isArray(p.biotipos_recomendados) && p.biotipos_recomendados.length
+      ? p.biotipos_recomendados.map(v => String(v).toLowerCase())
+      : (p.biotipo ? [String(p.biotipo).toLowerCase()] : []);
+
+    const condicionesGuardadas = Array.isArray(p.subcategorias_condiciones)
+      ? p.subcategorias_condiciones.map(v => String(v).toLowerCase())
+      : [];
+
+    form.querySelectorAll('input[name="biotipo"]').forEach(el => {
+      el.checked = biotiposGuardados.includes(el.value.toLowerCase());
+    });
+    form.querySelectorAll('input[name="condicion"]').forEach(el => {
+      el.checked = condicionesGuardadas.includes(el.value.toLowerCase());
+    });
   } else {
     document.getElementById('prodModalHeading').textContent = 'Nuevo Producto en Catálogo Centralizado';
     document.getElementById('editProdPublicado').checked = true;
@@ -816,6 +878,9 @@ window.closeEditProductModal = () => {
 window.handleSaveAdminProduct = async function (e) {
   e.preventDefault();
   try {
+    const form = document.getElementById('adminProductForm');
+    const { biotipos_recomendados, subcategorias_condiciones } = leerPayloadProductoAdmin(form);
+
     const payload = {
       id: document.getElementById('editProdId').value || undefined,
       codigo_sku: document.getElementById('editProdSku').value.trim(),
@@ -831,14 +896,27 @@ window.handleSaveAdminProduct = async function (e) {
       estado_disp: document.getElementById('editProdEstadoDisp').value,
       exclusivo_profesional: document.getElementById('editProdExclusivo').checked,
       publicado: document.getElementById('editProdPublicado').checked,
-      stock_inicial: document.getElementById('editProdStockInicial').value || 0
+      stock_inicial: document.getElementById('editProdStockInicial').value || 0,
+      biotipos_recomendados,
+      subcategorias_condiciones
     };
-    await backend.saveProduct(payload, state.profile);
+
+    await saveProductToFirestore(payload);
     closeEditProductModal();
     await refreshSessionAndCatalog();
     alert('Producto y precios guardados y sincronizados en toda la plataforma.');
   } catch (err) {
     alert('Error al guardar producto: ' + err.message);
+  }
+};
+
+window.handleSyncProductsToFirestore = async function () {
+  try {
+    const res = await syncLocalProductsToFirestore();
+    await refreshSessionAndCatalog();
+    alert(`Sincronizados ${res.total} productos desde ${res.origen} hacia Firestore.`);
+  } catch (err) {
+    alert('Error al sincronizar a Firestore: ' + err.message);
   }
 };
 
