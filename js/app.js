@@ -3,7 +3,7 @@
 // ============================================================================
 import { APP_CONFIG } from './config.js';
 import { BackendService } from './supabase-service.js';
-import { getFallbackProductImage } from './catalog-data.js';
+import { getFallbackProductImage, defaultProductsDatabase } from './catalog-data.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { auth } from './firebase.js';
 import {
@@ -912,7 +912,7 @@ window.handleSaveAdminProduct = async function (e) {
 
 window.handleSyncProductsToFirestore = async function () {
   try {
-    const res = await syncLocalProductsToFirestore();
+    const res = await syncLocalProductsToFirestore(defaultProductsDatabase);
     await refreshSessionAndCatalog();
     alert(`Sincronizados ${res.total} productos desde ${res.origen} hacia Firestore.`);
   } catch (err) {
